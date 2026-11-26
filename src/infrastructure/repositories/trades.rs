@@ -12,6 +12,7 @@ pub struct Trade {
     pub quantity: Decimal,
     pub price: Decimal,
     pub trade_time: DateTime<Utc>,
+    pub trade_id: i64,
 }
 
 #[derive(Debug, Clone)]
@@ -21,6 +22,7 @@ pub struct GroupedTrades {
     pub delivery_area_id: String,
 }
 
+#[derive(Clone, Copy, Hash, Eq, PartialEq)]
 pub enum SourceType {
     Public,
     Private,

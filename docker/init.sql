@@ -3,6 +3,7 @@ CREATE DATABASE "NordpoolIntraday";
 CREATE SCHEMA dbo;
 
 CREATE TABLE dbo.private_trades (
+    trade_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     start_time timestamptz(0) NOT NULL,
     duration_seconds integer NOT NULL CHECK (duration_seconds IN (3600, 900)),
     delivery_area_id varchar(2) NOT NULL,
@@ -13,6 +14,7 @@ CREATE TABLE dbo.private_trades (
 );
 
 CREATE TABLE dbo.public_trades (
+    trade_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     start_time timestamptz(0) NOT NULL,
     duration_seconds integer NOT NULL CHECK (duration_seconds IN (3600, 900)),
     delivery_area_id varchar(2) NOT NULL,
@@ -78,6 +80,7 @@ CREATE INDEX ON dbo.public_trades (trade_time);
 CREATE SCHEMA dbo;
 
 CREATE TABLE dbo.private_trades (
+    trade_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     start_time timestamptz(0) NOT NULL,
     duration_seconds integer NOT NULL CHECK (duration_seconds IN (3600, 900)),
     delivery_area_id integer NOT NULL CHECK (delivery_area_id BETWEEN 1 AND 20),
@@ -88,6 +91,7 @@ CREATE TABLE dbo.private_trades (
 );
 
 CREATE TABLE dbo.public_trades (
+    trade_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     start_time timestamptz(0) NOT NULL,
     duration_seconds integer NOT NULL CHECK (duration_seconds IN (3600, 900)),
     delivery_area_id integer NOT NULL CHECK (delivery_area_id BETWEEN 1 AND 20),

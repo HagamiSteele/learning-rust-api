@@ -42,6 +42,7 @@ impl TradeSource for EpexSource {
                 quantity: quantity,
                 price: row.get("price"),
                 trade_time: row.get("trade_time"),
+                trade_id: row.get("trade_id"),
             })
         }
 

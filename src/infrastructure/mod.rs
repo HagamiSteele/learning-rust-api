@@ -1,6 +1,6 @@
-mod cache;
+pub mod cache;
 mod crunching;
-mod repositories;
+pub mod repositories;
 
 pub use repositories::get_connection_pool;
-pub use repositories::{EpexSource, NordpoolSource};
+pub use repositories::{EpexSource, NordpoolSource, TradeSource};

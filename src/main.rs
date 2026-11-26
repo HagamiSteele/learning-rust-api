@@ -1,10 +1,12 @@
 use axum::{Router, routing::get};
 use tracing::info;
 
+mod domain;
 mod infrastructure;
 mod middleware;
 mod trades_api;
 
+use domain::Exchange;
 use infrastructure::get_connection_pool;
 use trades_api::health;
 
